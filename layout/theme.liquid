@@ -19,7 +19,7 @@
 
 <body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
 
-  {%- render 'announcement-bar' -%}
+  {% section 'announcement-bar' %}
   {% section 'header' %}
 
   <main id="MainContent" tabindex="-1">
