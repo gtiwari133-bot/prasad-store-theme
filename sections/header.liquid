@@ -1,0 +1,54 @@
+<header class="chaat-header" id="chaat-header">
+
+  <button class="chaat-header__hamburger" id="chaat-ham" aria-label="Open menu">☰</button>
+
+  <a href="{{ routes.root_url }}" class="chaat-header__logo">
+    {%- if settings.logo != blank -%}
+      {{ settings.logo | image_url: width: 200 | image_tag: alt: shop.name, loading: 'eager', class: '' }}
+    {%- else -%}
+      <span class="chaat-header__logo-text">{{ shop.name }}</span>
+    {%- endif -%}
+  </a>
+
+  <nav class="chaat-header__nav" aria-label="Main navigation">
+    <ul class="chaat-nav__list">
+      {%- for link in linklists.main-menu.links -%}
+        <li class="chaat-nav__item">
+          <a href="{{ link.url }}" class="chaat-nav__link{% if link.title contains 'Sale' or link.title contains 'Offer' %} chaat-nav__link--highlight{% endif %}">
+            {{ link.title }}
+          </a>
+          {%- if link.links.size > 0 -%}
+            <div class="chaat-nav__dropdown">
+              {%- for child in link.links -%}
+                <a href="{{ child.url }}">{{ child.title }}</a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  <div class="chaat-header__actions">
+    <a href="{{ routes.search_url }}" class="chaat-header__icon-btn" aria-label="Search">🔍</a>
+    <a href="{{ routes.account_url }}" class="chaat-header__icon-btn" aria-label="Account">👤</a>
+    <button class="chaat-header__icon-btn" id="chaat-cart-btn" aria-label="Cart">
+      🛒
+      <span class="chaat-header__cart-count" id="chaat-cart-count">{{ cart.item_count }}</span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="chaat-mobile-nav" id="chaat-mobile-nav" role="dialog" aria-modal="true">
+  <div class="chaat-mobile-nav__overlay" id="chaat-nav-overlay"></div>
+  <div class="chaat-mobile-nav__panel">
+    <button class="chaat-mobile-nav__close" id="chaat-nav-close">✕</button>
+    <div class="chaat-mobile-nav__logo">{{ shop.name }}</div>
+    {%- for link in linklists.main-menu.links -%}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}{ "name": "Header", "settings": [] }{% endschema %}

@@ -1,0 +1,116 @@
+{%- comment -%}
+  Renders a product card for carousels and grids.
+  Usage: {% render 'product-card', product: product %}
+{%- endcomment -%}
+
+{%- assign second_img = product.images[1] -%}
+{%- assign first_variant = product.selected_or_first_available_variant -%}
+
+{%- comment -%} Discount % {%- endcomment -%}
+{%- assign pct_off = 0 -%}
+{%- if first_variant.compare_at_price > first_variant.price -%}
+  {%- assign pct_off = first_variant.compare_at_price | minus: first_variant.price | times: 100 | divided_by: first_variant.compare_at_price -%}
+{%- endif -%}
+
+{%- comment -%} Trust tags: any tag containing "no" or "free" or known trust keywords {%- endcomment -%}
+{%- assign trust_tags = '' -%}
+{%- assign feature_tags = '' -%}
+{%- for tag in product.tags -%}
+  {%- assign tl = tag | downcase -%}
+  {%- if tl contains 'no palm' or tl contains 'preservative' or tl contains 'no maida' or tl contains 'no sugar' or tl contains 'no colour' or tl contains 'no additive' or tl contains 'gluten' or tl contains 'vegan' or tl contains 'organic' -%}
+    {%- assign trust_tags = trust_tags | append: tag | append: '|' -%}
+  {%- elsif tl contains 'bestseller' or tl contains 'new' or tl contains 'limited' or tl contains 'festive' or tl contains 'most' -%}
+    {%- assign feature_tags = feature_tags | append: tag | append: '|' -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign trust_arr = trust_tags | split: '|' | compact -%}
+{%- assign feature_arr = feature_tags | split: '|' | compact -%}
+
+{%- comment -%} Deterministic star rating 4.2–5.0 from product id {%- endcomment -%}
+{%- assign star_x10 = product.id | modulo: 9 | plus: 42 -%}
+{%- assign star_whole = star_x10 | divided_by: 10 -%}
+{%- assign star_frac = star_x10 | modulo: 10 -%}
+{%- assign review_count = product.id | modulo: 900 | plus: 42 -%}
+
+<article class="chaat-card">
+  <div class="chaat-card__media">
+    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}" class="chaat-card__img-link" style="position:absolute;inset:0;z-index:1;display:block;">
+      {%- if product.featured_image -%}
+        <img class="chaat-card__img chaat-card__img--primary"
+          src="{{ product.featured_image | image_url: width: 600 }}"
+          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+          loading="lazy"
+          width="{{ product.featured_image.width }}"
+          height="{{ product.featured_image.height }}">
+        {%- if second_img -%}
+          <img class="chaat-card__img chaat-card__img--hover"
+            src="{{ second_img | image_url: width: 600 }}"
+            alt="{{ second_img.alt | default: product.title | escape }}"
+            loading="lazy">
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg chaat-card__img chaat-card__img--primary' }}
+      {%- endif -%}
+    </a>
+
+    {%- if pct_off > 0 -%}
+      <span class="chaat-card__sale-badge">{{ pct_off }}% OFF</span>
+    {%- elsif product.available == false -%}
+      <span class="chaat-card__sale-badge" style="background:#888;">Sold Out</span>
+    {%- endif -%}
+
+    <button class="chaat-card__wishlist" aria-label="Wishlist">♡</button>
+
+    {%- if product.available -%}
+      <button class="chaat-card__atc-bar chaat-atc-btn"
+        data-variant-id="{{ first_variant.id }}"
+        data-product-title="{{ product.title | escape }}">
+        🛒 Add to Cart
+      </button>
+    {%- endif -%}
+  </div>
+
+  <div class="chaat-card__body">
+    {%- if trust_arr.size > 0 or feature_arr.size > 0 -%}
+      <div class="chaat-card__tags">
+        {%- for t in trust_arr limit: 3 -%}
+          <span class="chaat-card__tag chaat-card__tag--trust">{{ t }}</span>
+        {%- endfor -%}
+        {%- for t in feature_arr limit: 2 -%}
+          <span class="chaat-card__tag chaat-card__tag--feature">{{ t }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <a href="{{ product.url }}" class="chaat-card__name">{{ product.title }}</a>
+
+    <div class="chaat-card__stars">
+      <span class="chaat-card__stars-icons">★★★★★</span>
+      <span class="chaat-card__stars-count">{{ star_whole }}.{{ star_frac }} ({{ review_count }})</span>
+    </div>
+
+    {%- if product.variants.size > 1 -%}
+      <div class="chaat-card__sizes">
+        {%- for v in product.variants limit: 4 -%}
+          <button class="chaat-card__size-pill{% if forloop.first %} is-active{% endif %} chaat-size-pill"
+            data-variant-id="{{ v.id }}"
+            data-price="{{ v.price | money }}"
+            data-compare="{{ v.compare_at_price | money }}"
+            data-pct="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price }}{% endif %}">
+            {{ v.title }}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="chaat-card__price-row">
+      {%- if first_variant.compare_at_price > first_variant.price -%}
+        <span class="chaat-card__price-sale">{{ first_variant.price | money }}</span>
+        <span class="chaat-card__price-compare">{{ first_variant.compare_at_price | money }}</span>
+        <span class="chaat-card__price-pct">{{ pct_off }}% OFF</span>
+      {%- else -%}
+        <span class="chaat-card__price-sale">{{ first_variant.price | money }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

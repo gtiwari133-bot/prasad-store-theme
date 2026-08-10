@@ -1,0 +1,57 @@
+<section class="chaat-hero section-{{ section.id }}" style="min-height:{{ section.settings.min_height }}px;">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 1800
+      | image_tag: class: 'chaat-hero__img', loading: 'eager', fetchpriority: 'high', alt: section.settings.title }}
+  {%- else -%}
+    <div class="chaat-hero__img" style="background: linear-gradient(135deg,#E8820C 0%,#C26B09 50%,#7A3B00 100%);position:absolute;inset:0;"></div>
+  {%- endif -%}
+
+  <div class="chaat-hero__overlay"></div>
+
+  <div class="chaat-hero__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="chaat-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h1 class="chaat-hero__title">{{ section.settings.title }}</h1>
+    {%- endif -%}
+    {%- if section.settings.subtitle != blank -%}
+      <p class="chaat-hero__subtitle">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+    <div class="chaat-hero__actions">
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="btn btn-primary">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.cta2_label != blank -%}
+        <a href="{{ section.settings.cta2_url }}" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.7);">{{ section.settings.cta2_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.badge_text != blank -%}
+    <div class="chaat-hero__badge">
+      <span class="chaat-hero__badge-big">{{ section.settings.badge_big }}</span>
+      {{ section.settings.badge_text }}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "range", "id": "min_height", "label": "Min height (px)", "min": 320, "max": 700, "step": 20, "default": 520 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow tag", "default": "🌿 No Preservatives · Made Fresh" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Taste That Feels Like Home" },
+    { "type": "textarea", "id": "subtitle", "label": "Subheading", "default": "Handcrafted snacks, sweets & mixes delivered to your door. No nasties — just goodness." },
+    { "type": "text", "id": "cta_label", "label": "Primary CTA", "default": "Shop Best Sellers" },
+    { "type": "url", "id": "cta_url", "label": "Primary CTA link" },
+    { "type": "text", "id": "cta2_label", "label": "Secondary CTA", "default": "Explore All" },
+    { "type": "url", "id": "cta2_url", "label": "Secondary CTA link" },
+    { "type": "text", "id": "badge_big", "label": "Badge — big number", "default": "50%" },
+    { "type": "text", "id": "badge_text", "label": "Badge — label", "default": "OFF on Best Sellers" }
+  ],
+  "presets": [{ "name": "Hero Banner" }]
+}
+{% endschema %}

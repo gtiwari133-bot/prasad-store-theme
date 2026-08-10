@@ -1,0 +1,68 @@
+{%- if section.settings.enabled -%}
+<div class="chaat-bar" id="chaat-bar">
+  <span class="chaat-bar__msg" id="chaat-bar-msg">{{ section.blocks[0].settings.message }}</span>
+  {%- if section.settings.show_timer -%}
+    <span class="chaat-bar__timer" id="chaat-bar-timer">--:--:--</span>
+  {%- endif -%}
+</div>
+
+<script>
+(function(){
+  var messages = [
+    {%- for block in section.blocks -%}
+      {{ block.settings.message | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ];
+  var idx = 0;
+  var el = document.getElementById('chaat-bar-msg');
+  if (messages.length > 1) {
+    setInterval(function(){
+      el.style.opacity = '0';
+      setTimeout(function(){
+        idx = (idx + 1) % messages.length;
+        el.textContent = messages[idx];
+        el.style.opacity = '1';
+      }, 300);
+    }, 4000);
+  }
+
+  {%- if section.settings.show_timer -%}
+  var timerEl = document.getElementById('chaat-bar-timer');
+  function tick() {
+    var now = new Date();
+    var end = new Date(); end.setHours(23,59,59,0);
+    var diff = Math.max(0, Math.floor((end - now) / 1000));
+    var h = String(Math.floor(diff / 3600)).padStart(2,'0');
+    var m = String(Math.floor((diff % 3600) / 60)).padStart(2,'0');
+    var s = String(diff % 60).padStart(2,'0');
+    timerEl.textContent = h + ':' + m + ':' + s;
+  }
+  tick(); setInterval(tick, 1000);
+  {%- endif -%}
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show bar", "default": true },
+    { "type": "checkbox", "id": "show_timer", "label": "Show countdown timer", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "message", "label": "Message", "default": "🎉 Up to 50% OFF on Best Sellers — Limited Time!" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Announcement Bar", "blocks": [
+    { "type": "message", "settings": { "message": "🎉 Up to 50% OFF on Best Sellers — Limited Time!" } },
+    { "type": "message", "settings": { "message": "🚚 Free Delivery on Orders Above ₹499" } },
+    { "type": "message", "settings": { "message": "🌿 No Preservatives · No Palm Oil · Homestyle Taste" } }
+  ]}]
+}
+{% endschema %}

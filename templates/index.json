@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "announcement-bar": { "type": "announcement-bar" },
+    "hero-banner": { "type": "hero-banner" },
+    "trust-bar": { "type": "trust-bar" },
+    "category-nav": { "type": "category-nav" },
+    "product-carousel-1": { "type": "product-carousel" },
+    "category-grid": { "type": "category-grid" },
+    "product-carousel-2": { "type": "product-carousel" },
+    "testimonials": { "type": "testimonials" }
+  },
+  "order": [
+    "announcement-bar",
+    "hero-banner",
+    "trust-bar",
+    "category-nav",
+    "product-carousel-1",
+    "category-grid",
+    "product-carousel-2",
+    "testimonials"
+  ]
+}

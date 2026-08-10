@@ -1,0 +1,50 @@
+<section class="chaat-testimonials section-{{ section.id }}">
+  <div class="chaat-testimonials__inner">
+    <div class="chaat-testimonials__header">
+      <h2 class="section-heading">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="section-subheading" style="margin-top:8px;">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+    <div class="chaat-testimonials__grid">
+      {%- for block in section.blocks -%}
+        <div class="chaat-testimonial-card" {{ block.shopify_attributes }}>
+          <div class="chaat-testimonial-card__stars">★★★★★</div>
+          <p class="chaat-testimonial-card__title">{{ block.settings.title }}</p>
+          <p class="chaat-testimonial-card__body">{{ block.settings.body }}</p>
+          <div>
+            <p class="chaat-testimonial-card__author">{{ block.settings.author }}</p>
+            {%- if block.settings.product != blank -%}
+              <p class="chaat-testimonial-card__product">Verified purchase · {{ block.settings.product }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trusted by 5 Lakh+ Happy Families ❤️" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Real reviews from real customers" }
+  ],
+  "blocks": [{
+    "type": "review",
+    "name": "Review",
+    "settings": [
+      { "type": "text", "id": "title", "label": "Review title", "default": "Absolutely loved it!" },
+      { "type": "textarea", "id": "body", "label": "Review body", "default": "The taste is just like home. So fresh and no preservatives — exactly what I was looking for. Will order again!" },
+      { "type": "text", "id": "author", "label": "Customer name", "default": "Priya S. ⭐⭐⭐⭐⭐" },
+      { "type": "text", "id": "product", "label": "Product name (optional)" }
+    ]
+  }],
+  "presets": [{ "name": "Testimonials", "blocks": [
+    { "type": "review", "settings": { "title": "Loved the Taste, Ordering Again!", "body": "Just like my grandmother used to make. No preservatives, fresh and absolutely delicious. My kids can't stop eating them!", "author": "Meera R. ⭐⭐⭐⭐⭐", "product": "Banana Chips" }},
+    { "type": "review", "settings": { "title": "Excellent Quality & Taste!", "body": "I ordered the snack box for my office and everyone was impressed. Fresh, flavourful and true to authentic taste. Highly recommended!", "author": "Sanjay K. ⭐⭐⭐⭐⭐", "product": "Snack Box" }},
+    { "type": "review", "settings": { "title": "Best Mithai Online!", "body": "Delivered fresh and the packaging was excellent. The Mysore Pak melts in your mouth. Reminds me of home. Will keep ordering!", "author": "Kavitha M. ⭐⭐⭐⭐⭐", "product": "Mysore Pak" }}
+  ]}]
+}
+{% endschema %}

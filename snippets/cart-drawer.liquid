@@ -1,0 +1,27 @@
+<div id="chaat-cart-overlay" class="chaat-cart-overlay" aria-hidden="true"></div>
+
+<div id="chaat-cart-drawer" class="chaat-cart-drawer" role="dialog" aria-label="Shopping cart" aria-modal="true">
+  <div class="chaat-cart-drawer__header">
+    <span class="chaat-cart-drawer__title">🛒 Your Bag</span>
+    <button class="chaat-cart-drawer__close" id="chaat-cart-close" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="chaat-cart-drawer__body" id="chaat-cart-body">
+    <div class="chaat-cart-drawer__empty" id="chaat-cart-empty">
+      <p style="font-size:2rem;margin-bottom:12px;">🛍️</p>
+      <p>Your bag is empty</p>
+      <a href="/collections/all" class="btn btn-primary" style="margin-top:16px;">Shop Now</a>
+    </div>
+    <div id="chaat-cart-items" style="display:none;"></div>
+  </div>
+
+  <div class="chaat-cart-drawer__footer" id="chaat-cart-footer" style="display:none;">
+    <div class="chaat-cart-drawer__subtotal">
+      <span>Subtotal</span>
+      <span id="chaat-cart-subtotal">₹0</span>
+    </div>
+    <p style="font-size:0.75rem;color:var(--color-text-muted);margin-bottom:14px;text-align:center;">Taxes & delivery calculated at checkout</p>
+    <a href="/checkout" class="btn btn-primary" style="width:100%;text-align:center;">Checkout →</a>
+    <a href="/cart" style="display:block;text-align:center;margin-top:10px;font-size:0.82rem;color:var(--color-text-muted);">View Full Cart</a>
+  </div>
+</div>

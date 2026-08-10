@@ -1,0 +1,65 @@
+<div class="chaat-main-cart">
+  {%- if cart.item_count == 0 -%}
+    <div style="text-align:center;padding:80px 20px;">
+      <p style="font-size:3rem;margin-bottom:16px;">🛒</p>
+      <h2 style="font-family:var(--font-heading);font-size:1.5rem;margin-bottom:12px;">Your bag is empty</h2>
+      <a href="/collections/all" class="btn btn-primary">Continue Shopping</a>
+    </div>
+  {%- else -%}
+    <h1 class="section-heading" style="margin-bottom:32px;">Your Bag ({{ cart.item_count }})</h1>
+    <div class="chaat-main-cart__inner">
+      <div class="chaat-main-cart__items">
+        {%- for item in cart.items -%}
+          <div class="chaat-cart-line">
+            <a href="{{ item.url }}">
+              <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" class="chaat-cart-line__img" loading="lazy">
+            </a>
+            <div class="chaat-cart-line__info">
+              <a href="{{ item.url }}" class="chaat-cart-line__title">{{ item.product.title }}</a>
+              {%- unless item.variant.title == 'Default Title' -%}
+                <p class="chaat-cart-line__variant">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              <div class="chaat-cart-line__row">
+                <form action="/cart/change" method="post" class="chaat-cart-line__qty-form">
+                  <input type="hidden" name="line" value="{{ forloop.index }}">
+                  <div class="chaat-cart-item__qty">
+                    <button type="button" class="chaat-cart-qty-btn js-cart-page-minus" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}">−</button>
+                    <span>{{ item.quantity }}</span>
+                    <button type="button" class="chaat-cart-qty-btn js-cart-page-plus" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}">+</button>
+                  </div>
+                </form>
+                <span class="chaat-cart-item__price">{{ item.line_price | money }}</span>
+                <a href="/cart/change?line={{ forloop.index }}&amp;quantity=0" class="chaat-cart-item__remove" aria-label="Remove">✕</a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="chaat-main-cart__summary">
+        <div class="chaat-cart-drawer__subtotal" style="margin-bottom:8px;">
+          <span>Subtotal</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p style="font-size:0.78rem;color:var(--color-text-muted);margin-bottom:20px;">Shipping calculated at checkout</p>
+        <a href="/checkout" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Proceed to Checkout →</a>
+        <a href="/collections/all" style="display:block;text-align:center;margin-top:12px;font-size:0.84rem;color:var(--color-text-muted);">Continue Shopping</a>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+document.querySelectorAll('.js-cart-page-minus, .js-cart-page-plus').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var line = btn.dataset.line;
+    var qty  = Math.max(0, parseInt(btn.dataset.qty, 10));
+    fetch('/cart/change.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ line: parseInt(line, 10), quantity: qty })
+    }).then(function(){ window.location.reload(); });
+  });
+});
+</script>
+
+{% schema %}{ "name": "Cart", "settings": [] }{% endschema %}

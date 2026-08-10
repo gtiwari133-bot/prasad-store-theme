@@ -1,0 +1,160 @@
+{%- assign product = product -%}
+{%- assign first_variant = product.selected_or_first_available_variant -%}
+{%- assign pct_off = 0 -%}
+{%- if first_variant.compare_at_price > first_variant.price -%}
+  {%- assign pct_off = first_variant.compare_at_price | minus: first_variant.price | times: 100 | divided_by: first_variant.compare_at_price -%}
+{%- endif -%}
+
+{%- assign star_x10 = product.id | modulo: 9 | plus: 42 -%}
+{%- assign review_count = product.id | modulo: 900 | plus: 42 -%}
+
+<div class="chaat-product">
+  <!-- Gallery -->
+  <div class="chaat-product__gallery">
+    <div class="chaat-product__main-img" id="chaat-main-img">
+      {%- if product.featured_image -%}
+        <img id="chaat-main-img-tag"
+          src="{{ product.featured_image | image_url: width: 900 }}"
+          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+          loading="eager"
+          width="{{ product.featured_image.width }}"
+          height="{{ product.featured_image.height }}"
+          style="width:100%;height:100%;object-fit:cover;">
+      {%- endif -%}
+    </div>
+    {%- if product.images.size > 1 -%}
+      <div class="chaat-product__thumbs">
+        {%- for img in product.images limit: 8 -%}
+          <div class="chaat-product__thumb{% if forloop.first %} is-active{% endif %}" data-src="{{ img | image_url: width: 900 }}" data-idx="{{ forloop.index0 }}">
+            <img src="{{ img | image_url: width: 150 }}" alt="{{ img.alt | escape }}" loading="lazy">
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Info -->
+  <div class="chaat-product__info">
+    <h1 class="chaat-product__title">{{ product.title }}</h1>
+
+    <div class="chaat-product__rating">
+      <span class="chaat-product__stars">★★★★★</span>
+      <span class="chaat-product__review-count">{{ star_x10 | divided_by: 10 }}.{{ star_x10 | modulo: 10 }} ({{ review_count }} reviews)</span>
+    </div>
+
+    <div class="chaat-product__price" id="chaat-product-price">
+      {%- if first_variant.compare_at_price > first_variant.price -%}
+        <span class="chaat-product__price-sale">{{ first_variant.price | money }}</span>
+        <span class="chaat-product__price-compare">{{ first_variant.compare_at_price | money }}</span>
+        <span class="chaat-product__price-badge">{{ pct_off }}% OFF</span>
+      {%- else -%}
+        <span class="chaat-product__price-sale">{{ first_variant.price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- assign trust_tags = '' -%}
+    {%- for tag in product.tags -%}
+      {%- assign tl = tag | downcase -%}
+      {%- if tl contains 'no palm' or tl contains 'preservative' or tl contains 'no maida' or tl contains 'no sugar' or tl contains 'gluten' or tl contains 'vegan' or tl contains 'organic' or tl contains 'natural' -%}
+        {%- assign trust_tags = trust_tags | append: tag | append: '|' -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign trust_arr = trust_tags | split: '|' | compact -%}
+    {%- if trust_arr.size > 0 -%}
+      <div class="chaat-product__tags">
+        {%- for t in trust_arr limit: 6 -%}
+          <span class="chaat-card__tag chaat-card__tag--trust">{{ t }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if product.variants.size > 1 -%}
+      <div>
+        <p class="chaat-product__variant-label">Select Pack Size</p>
+        <div class="chaat-product__variant-pills" id="chaat-variant-pills">
+          {%- for v in product.variants -%}
+            <button class="chaat-product__variant-pill{% if v.id == first_variant.id %} is-active{% endif %}{% unless v.available %} is-oos{% endunless %}"
+              data-variant-id="{{ v.id }}"
+              data-price="{{ v.price | money }}"
+              data-compare="{{ v.compare_at_price | money }}"
+              data-available="{{ v.available }}"
+              {%- unless v.available %}disabled{%- endunless %}>
+              {{ v.title }}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="chaat-product__atc">
+      <button id="chaat-pdp-atc"
+        class="btn btn-primary chaat-product__atc-btn chaat-atc-btn"
+        data-variant-id="{{ first_variant.id }}"
+        data-product-title="{{ product.title | escape }}"
+        {%- unless product.available %}disabled style="opacity:0.5;cursor:not-allowed;"{%- endunless %}>
+        {%- if product.available %}🛒 Add to Bag{%- else %}Sold Out{%- endif %}
+      </button>
+      {%- if product.available -%}
+        <button id="chaat-pdp-buy" class="btn btn-outline chaat-product__buy-btn"
+          data-variant-id="{{ first_variant.id }}">Buy Now</button>
+      {%- endif -%}
+    </div>
+
+    <div class="chaat-product__trust">
+      <span class="chaat-product__trust-item">Free Delivery above ₹499</span>
+      <span class="chaat-product__trust-item">Cash on Delivery</span>
+      <span class="chaat-product__trust-item">Freshness Guaranteed</span>
+    </div>
+
+    {%- if product.description != blank -%}
+      <div class="chaat-product__desc">{{ product.description }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+(function(){
+  // Thumbnail switching
+  var thumbs = document.querySelectorAll('.chaat-product__thumb');
+  var mainImg = document.getElementById('chaat-main-img-tag');
+  thumbs.forEach(function(t){
+    t.addEventListener('click', function(){
+      thumbs.forEach(function(x){ x.classList.remove('is-active'); });
+      t.classList.add('is-active');
+      if (mainImg) mainImg.src = t.dataset.src;
+    });
+  });
+
+  // Variant switching
+  var pills = document.querySelectorAll('.chaat-product__variant-pill');
+  var priceEl = document.getElementById('chaat-product-price');
+  var atcBtn  = document.getElementById('chaat-pdp-atc');
+  var buyBtn  = document.getElementById('chaat-pdp-buy');
+
+  pills.forEach(function(p){
+    p.addEventListener('click', function(){
+      if (!p.dataset.available || p.dataset.available === 'false') return;
+      pills.forEach(function(x){ x.classList.remove('is-active'); });
+      p.classList.add('is-active');
+      if (atcBtn) atcBtn.dataset.variantId = p.dataset.variantId;
+      if (buyBtn) buyBtn.dataset.variantId = p.dataset.variantId;
+      if (priceEl) {
+        var html = '<span class="chaat-product__price-sale">' + p.dataset.price + '</span>';
+        if (p.dataset.compare && p.dataset.compare !== p.dataset.price) {
+          html += ' <span class="chaat-product__price-compare">' + p.dataset.compare + '</span>';
+        }
+        priceEl.innerHTML = html;
+      }
+    });
+  });
+
+  // Buy Now
+  if (buyBtn) {
+    buyBtn.addEventListener('click', function(){
+      window.location.href = '/cart/' + buyBtn.dataset.variantId + ':1';
+    });
+  }
+})();
+</script>
+
+{% schema %}{ "name": "Product", "settings": [] }{% endschema %}

@@ -1,0 +1,36 @@
+<div class="chaat-trust section-{{ section.id }}">
+  <div class="chaat-trust__inner">
+    {%- for block in section.blocks -%}
+      <div class="chaat-trust__item" {{ block.shopify_attributes }}>
+        <span class="chaat-trust__icon">{{ block.settings.icon }}</span>
+        <div>
+          <div class="chaat-trust__label">{{ block.settings.label }}</div>
+          {%- if block.settings.sublabel != blank -%}
+            <div class="chaat-trust__sublabel">{{ block.settings.sublabel }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust Bar",
+  "blocks": [{
+    "type": "signal",
+    "name": "Trust Signal",
+    "settings": [
+      { "type": "text", "id": "icon", "label": "Emoji icon", "default": "🚚" },
+      { "type": "text", "id": "label", "label": "Label", "default": "Free Delivery" },
+      { "type": "text", "id": "sublabel", "label": "Sublabel", "default": "On orders above ₹499" }
+    ]
+  }],
+  "presets": [{ "name": "Trust Bar", "blocks": [
+    { "type": "signal", "settings": { "icon": "🚚", "label": "Free Delivery", "sublabel": "On orders above ₹499" }},
+    { "type": "signal", "settings": { "icon": "💵", "label": "Cash on Delivery", "sublabel": "Pay when it arrives" }},
+    { "type": "signal", "settings": { "icon": "🌿", "label": "No Preservatives", "sublabel": "Always fresh & natural" }},
+    { "type": "signal", "settings": { "icon": "🔒", "label": "Secure Payments", "sublabel": "UPI, Cards, COD" }}
+  ]}]
+}
+{% endschema %}

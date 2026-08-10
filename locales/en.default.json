@@ -1,0 +1,35 @@
+{
+  "general": {
+    "title": "Munchies",
+    "currency": "INR"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "add": "Add to Cart",
+    "remove": "Remove",
+    "quantity": "Quantity"
+  },
+  "products": {
+    "sold_out": "Sold Out",
+    "unavailable": "Unavailable",
+    "from": "From",
+    "add_to_cart": "Add to Cart",
+    "buy_now": "Buy Now",
+    "select_size": "Select Pack Size",
+    "reviews_count": "{{ count }} reviews"
+  },
+  "collections": {
+    "filters": "Filters",
+    "sort_by": "Sort by",
+    "products_count": "{{ count }} products"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "open_cart": "Open cart",
+    "open_nav": "Open navigation",
+    "close": "Close"
+  }
+}

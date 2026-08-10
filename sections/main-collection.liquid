@@ -1,0 +1,32 @@
+{%- assign coll = collection -%}
+
+<div class="chaat-collection">
+  <div class="chaat-collection__header">
+    <div>
+      <h1 class="section-heading">{{ coll.title }}</h1>
+      {%- if coll.description != blank -%}
+        <p class="section-subheading" style="margin-top:6px;">{{ coll.description }}</p>
+      {%- endif -%}
+    </div>
+    <p class="section-subheading">{{ coll.products_count }} products</p>
+  </div>
+
+  <div class="chaat-collection__grid">
+    {%- for product in coll.products -%}
+      {%- render 'product-card', product: product -%}
+    {%- endfor -%}
+  </div>
+
+  {%- if paginate.pages > 1 -%}
+    <div style="text-align:center;margin-top:40px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      {%- if paginate.previous -%}
+        <a href="{{ paginate.previous.url }}" class="btn btn-outline">← Prev</a>
+      {%- endif -%}
+      {%- if paginate.next -%}
+        <a href="{{ paginate.next.url }}" class="btn btn-primary">Next →</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}{ "name": "Collection", "settings": [] }{% endschema %}

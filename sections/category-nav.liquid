@@ -1,0 +1,45 @@
+<div class="chaat-cat-nav">
+  <div class="chaat-cat-nav__track">
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.link }}"
+         class="chaat-cat-nav__chip{% if block.settings.active %} chaat-cat-nav__chip--active{% endif %}"
+         {{ block.shopify_attributes }}>
+        {%- if block.settings.emoji != blank -%}
+          <span class="chaat-cat-nav__chip-emoji">{{ block.settings.emoji }}</span>
+        {%- endif -%}
+        {{ block.settings.label }}
+        {%- if block.settings.badge != blank -%}
+          <span class="chaat-cat-nav__chip-badge">{{ block.settings.badge }}</span>
+        {%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Category Nav",
+  "blocks": [{
+    "type": "chip",
+    "name": "Category Chip",
+    "settings": [
+      { "type": "text", "id": "emoji", "label": "Emoji", "default": "🛒" },
+      { "type": "text", "id": "label", "label": "Label", "default": "Best Sellers" },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "text", "id": "badge", "label": "Badge (e.g. 50% OFF)", "info": "Leave blank for none" },
+      { "type": "checkbox", "id": "active", "label": "Highlighted", "default": false }
+    ]
+  }],
+  "presets": [{ "name": "Category Nav", "blocks": [
+    { "type": "chip", "settings": { "emoji": "🏆", "label": "Best Sellers", "badge": "50% OFF" }},
+    { "type": "chip", "settings": { "emoji": "✨", "label": "New Arrivals" }},
+    { "type": "chip", "settings": { "emoji": "🎁", "label": "Gift Boxes" }},
+    { "type": "chip", "settings": { "emoji": "🍫", "label": "Sweets & Chikkis" }},
+    { "type": "chip", "settings": { "emoji": "🥜", "label": "Snacks & Chips" }},
+    { "type": "chip", "settings": { "emoji": "☕", "label": "Beverages" }},
+    { "type": "chip", "settings": { "emoji": "⏱️", "label": "Ready in Minutes" }},
+    { "type": "chip", "settings": { "emoji": "🌱", "label": "Healthy Picks" }},
+    { "type": "chip", "settings": { "emoji": "🎉", "label": "Festive Drop" }}
+  ]}]
+}
+{% endschema %}

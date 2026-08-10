@@ -1,0 +1,60 @@
+{%- assign source = collections[section.settings.collection] -%}
+{%- if source != blank and source.products_count > 0 -%}
+
+<section class="chaat-carousel section-{{ section.id }}">
+  <div class="chaat-carousel__inner">
+    <div class="chaat-carousel__header">
+      <div class="chaat-carousel__heading-wrap">
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="section-subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.view_all_label != blank -%}
+        <a href="{{ source.url }}" class="chaat-carousel__view-all">{{ section.settings.view_all_label }} →</a>
+      {%- endif -%}
+    </div>
+
+    <div class="chaat-carousel__stage">
+      <button class="chaat-carousel__arrow" id="carr-prev-{{ section.id }}" aria-label="Previous">‹</button>
+      <div class="chaat-carousel__scroll" id="carr-{{ section.id }}">
+        {%- for product in source.products limit: section.settings.count -%}
+          {%- render 'product-card', product: product -%}
+        {%- endfor -%}
+      </div>
+      <button class="chaat-carousel__arrow" id="carr-next-{{ section.id }}" aria-label="Next">›</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var track = document.getElementById('carr-{{ section.id }}');
+  var prev  = document.getElementById('carr-prev-{{ section.id }}');
+  var next  = document.getElementById('carr-next-{{ section.id }}');
+  if (!track) return;
+  function scrollBy(dir) {
+    var card = track.querySelector('.chaat-card');
+    var w = card ? card.offsetWidth + 14 : 260;
+    track.scrollBy({ left: dir * w * 2, behavior: 'smooth' });
+  }
+  prev.addEventListener('click', function(){ scrollBy(-1); });
+  next.addEventListener('click', function(){ scrollBy(1); });
+})();
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Carousel",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "🌸 Best Sellers 🌸" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Loved by 5 Lakh+ Happy Families ❤️" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "count", "label": "Products to show", "min": 4, "max": 40, "step": 2, "default": 12 },
+    { "type": "text", "id": "view_all_label", "label": "View All label", "default": "View All" }
+  ],
+  "presets": [{ "name": "Product Carousel" }]
+}
+{% endschema %}
