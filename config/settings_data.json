@@ -7,10 +7,6 @@
     "color_primary": "#E8820C",
     "color_bg": "#FFFBF5",
     "color_text": "#2C1A0E",
-    "color_announcement": "#E8820C",
-    "font_heading": "poppins_n6",
-    "font_body": "nunito_sans_n4",
     "cart_drawer_enabled": true
-  },
-  "presets": {}
+  }
 }
