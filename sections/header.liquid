@@ -1,6 +1,6 @@
 <header class="chaat-header" id="chaat-header">
 
-  <button class="chaat-header__hamburger" id="chaat-ham" aria-label="Open menu">☰</button>
+  <button class="chaat-header__hamburger" id="chaat-nav-trigger" aria-label="Open menu">☰</button>
 
   <a href="{{ routes.root_url }}" class="chaat-header__logo">
     {%- if settings.logo != blank -%}
@@ -32,7 +32,7 @@
   <div class="chaat-header__actions">
     <a href="{{ routes.search_url }}" class="chaat-header__icon-btn" aria-label="Search">🔍</a>
     <a href="{{ routes.account_url }}" class="chaat-header__icon-btn" aria-label="Account">👤</a>
-    <button class="chaat-header__icon-btn" id="chaat-cart-btn" aria-label="Cart">
+    <button class="chaat-header__icon-btn" id="chaat-cart-trigger" aria-label="Cart">
       🛒
       <span class="chaat-header__cart-count" id="chaat-cart-count">{{ cart.item_count }}</span>
     </button>
@@ -41,9 +41,9 @@
 
 <!-- Mobile nav -->
 <div class="chaat-mobile-nav" id="chaat-mobile-nav" role="dialog" aria-modal="true">
-  <div class="chaat-mobile-nav__overlay" id="chaat-nav-overlay"></div>
+  <div class="chaat-mobile-nav__overlay" id="chaat-mobile-nav-overlay"></div>
   <div class="chaat-mobile-nav__panel">
-    <button class="chaat-mobile-nav__close" id="chaat-nav-close">✕</button>
+    <button class="chaat-mobile-nav__close" id="chaat-mobile-nav-close">✕</button>
     <div class="chaat-mobile-nav__logo">{{ shop.name }}</div>
     {%- for link in linklists.main-menu.links -%}
       <a href="{{ link.url }}">{{ link.title }}</a>

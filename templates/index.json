@@ -1,6 +1,5 @@
 {
   "sections": {
-    "announcement-bar": { "type": "announcement-bar" },
     "hero-banner": { "type": "hero-banner" },
     "trust-bar": { "type": "trust-bar" },
     "category-nav": { "type": "category-nav" },
@@ -10,7 +9,6 @@
     "testimonials": { "type": "testimonials" }
   },
   "order": [
-    "announcement-bar",
     "hero-banner",
     "trust-bar",
     "category-nav",
